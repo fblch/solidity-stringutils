@@ -434,8 +434,7 @@ function replacen(
     if (bytes(str).length != realLen) {
         // TODO atm only accepting patLen <= toLen
         assert(realLen <= bytes(str).length);
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             mstore(str, realLen)
         }
     }
