@@ -94,8 +94,7 @@ function toBytes32(StrChar self) pure returns (bytes32) {
 function toString(StrChar self) pure returns (string memory str) {
     uint256 _len = self.len();
     str = new string(_len);
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         mstore(add(str, 0x20), self)
     }
     return str;

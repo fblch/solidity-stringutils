@@ -146,8 +146,7 @@ function toBytes32(Slice self) pure returns (bytes32 b) {
     uint256 selfLen = self.len();
     uint256 mask = leftMask(selfLen);
 
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         b := and(mload(selfPtr), mask)
     }
     return b;
@@ -161,8 +160,7 @@ function toBytes32(Slice self) pure returns (bytes32 b) {
 function keccak(Slice self) pure returns (bytes32 result) {
     uint256 selfPtr = self.ptr();
     uint256 selfLen = self.len();
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         result := keccak256(selfPtr, selfLen)
     }
 }

@@ -31,8 +31,7 @@ function memIsAscii(uint256 textPtr, uint256 textLen) pure returns (bool) {
     // check 32 byte chunks with the ascii mask
     uint256 b;
     while (textPtr < endPtr) {
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             b := mload(textPtr)
         }
         // break if any non-ascii byte is found
@@ -47,8 +46,7 @@ function memIsAscii(uint256 textPtr, uint256 textLen) pure returns (bool) {
 
     // this mask removes any trailing bytes
     uint256 trailingMask = leftMask(tailLen);
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         b := and(mload(endPtr), trailingMask)
     }
     // check tail with the ascii mask

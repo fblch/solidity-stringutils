@@ -19,8 +19,7 @@ uint256 constant MAX_UINT256_STRING_LENGTH = 96;
 function toString(uint256 value) pure returns (string memory str) {
     if (value <= 9) {
         // very fast path for 1 digit
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             // allocate memory (0x20 for length, 0x20 for content)
             str := mload(0x40)
             mstore(0x40, add(str, 0x40))
@@ -34,8 +33,7 @@ function toString(uint256 value) pure returns (string memory str) {
 
     uint256 startPtr;
     uint256 slidingPtr;
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         // slidingPtr is confusing, here's an example if MAX_UINT256_STRING_LENGTH were equal 5:
         //  length (0x20)                                                    (5)
         // |0000000000000000000000000000000000000000000000000000000000000000|0000000000|
@@ -52,8 +50,7 @@ function toString(uint256 value) pure returns (string memory str) {
 
     // populate from right to left (lsb to msb)
     while (value != 0) {
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             let char := add(
                 mod(value, 10),
                 ASCII_DIGIT_OFFSET
@@ -64,8 +61,7 @@ function toString(uint256 value) pure returns (string memory str) {
         }
     }
 
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         let realLen := sub(MAX_UINT256_STRING_LENGTH, sub(slidingPtr, startPtr))
         // move `str` pointer to the start of the string
         str := slidingPtr

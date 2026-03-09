@@ -250,8 +250,7 @@ function unsafeCount(StrCharsIter memory self) pure returns (uint256 result) {
         uint256 leadingByte;
         // unchecked mload
         // (unsafe, the last character could move the pointer past the boundary, but only once)
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             leadingByte := byte(0, mload(
                 // load self._ptr (this is an optimization trick, since it's 1st in the struct)
                 mload(self)
@@ -315,8 +314,7 @@ function _nextRaw(StrCharsIter memory self, bool revertOnInvalid)
 {
     // unchecked mload
     // (isValidUtf8 only checks the 1st character, which exists since caller guarantees len != 0)
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         b := mload(
             // load self._ptr (this is an optimization trick, since it's 1st in the struct)
             mload(self)

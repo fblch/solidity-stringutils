@@ -16,8 +16,7 @@ pragma solidity ^0.8.17;
  * The result is in the least significant byte, hence uint8.
  */
 function mload8(uint256 ptr) pure returns (uint8 item) {
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         item := byte(0, mload(ptr))
     }
     return item;
@@ -30,8 +29,7 @@ function mload8(uint256 ptr) pure returns (uint8 item) {
 function memcpy(uint256 ptrDest, uint256 ptrSrc, uint256 length) pure {
     // copy 32-byte chunks
     while (length >= 32) {
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             mstore(ptrDest, mload(ptrSrc))
         }
         // safe because total addition will be <= length (ptr+len is implicitly safe)
@@ -44,8 +42,7 @@ function memcpy(uint256 ptrDest, uint256 ptrSrc, uint256 length) pure {
     // copy the 0-31 length tail
     // (the rest is an inlined `mstoreN`)
     uint256 mask = leftMask(length);
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         mstore(ptrDest,
             or(
                 // store the left part
@@ -62,8 +59,7 @@ function memcpy(uint256 ptrDest, uint256 ptrSrc, uint256 length) pure {
  */
 function mstoreN(uint256 ptrDest, bytes32 data, uint256 n) pure {
     uint256 mask = leftMask(n);
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         mstore(ptrDest,
             or(
                 // store the left part
@@ -79,8 +75,7 @@ function mstoreN(uint256 ptrDest, bytes32 data, uint256 n) pure {
  * @dev Copy `n` memory bytes using identity precompile.
  */
 function memmove(uint256 ptrDest, uint256 ptrSrc, uint256 n) view {
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         pop(
             staticcall(
                 gas(),   // gas (unused is returned)
@@ -121,8 +116,7 @@ function memcmp(uint256 ptrSelf, uint256 ptrOther, uint256 n) pure returns (int2
 
     uint256 mask = leftMask(n);
     int256 diff;
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         // for <32 bytes subtraction can be used for comparison,
         // just need to shift away from MSB
         diff := sub(
@@ -140,8 +134,7 @@ function memcmp(uint256 ptrSelf, uint256 ptrOther, uint256 n) pure returns (int2
  * The benefit gets smaller for larger lengths, for 10000 it's only 30% faster.
  */
 function memeq(uint256 ptrSelf, uint256 ptrOther, uint256 n) pure returns (bool result) {
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         result := eq(keccak256(ptrSelf, n), keccak256(ptrOther, n))
     }
 }

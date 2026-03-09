@@ -37,8 +37,7 @@ function memchr(uint256 ptrText, uint256 lenText, uint8 x) pure returns (uint256
         // any bytes equal to `x` become zeros
         // (this helps find `x` faster, values of non-zero bytes don't matter)
         uint256 chunkXZero;
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             chunkXZero := xor(mload(ptrText), repeatedX)
         }
         // break if there is a matching byte
@@ -126,8 +125,7 @@ function memrchr(uint256 ptrText, uint256 lenText, uint8 x) pure returns (uint25
         // any bytes equal to `x` become zeros
         // (this helps find `x` faster, values of non-zero bytes don't matter)
         uint256 chunkXZero;
-        /// @solidity memory-safe-assembly
-        assembly {
+        assembly ("memory-safe") {
             chunkXZero := xor(mload(offsetPtr), repeatedX)
         }
         // break if there is a matching byte
@@ -156,8 +154,7 @@ function memrchr(uint256 ptrText, uint256 lenText, uint8 x) pure returns (uint25
  */
 function memchrWord(uint256 ptrText, uint256 lenText, uint8 x) pure returns (uint256) {
     uint256 chunk;
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         chunk := mload(ptrText)
     }
 
@@ -218,8 +215,7 @@ function memrchrWord(uint256 ptrText, uint256 lenText, uint8 x) pure returns (ui
         lenText = 32;
     }
     uint256 chunk;
-    /// @solidity memory-safe-assembly
-    assembly {
+    assembly ("memory-safe") {
         chunk := mload(ptrText)
     }
 
